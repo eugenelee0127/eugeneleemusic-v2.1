@@ -316,7 +316,7 @@ export default function App() {
               width="1400"
               height="2100"
               alt="Flutist Eugene Lee with his flute"
-              fetchPriority="high"
+              fetchpriority="high"
             />
             <div className="portrait-label">
               <span>FLUTE</span>

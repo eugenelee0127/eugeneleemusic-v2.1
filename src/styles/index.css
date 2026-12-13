@@ -1544,3 +1544,10 @@ h2 em {
     break-inside: avoid;
   }
 }
+
+/* Keep repertoire text comfortably readable at narrow widths. */
+.repertoire-table tbody th,
+.repertoire-table td,
+.category-tabs button,
+.season-select select { font-size: 0.875rem; }
+.program-reference a, .repertoire-type { font-size: 0.75rem; }
