@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import Navbar from './components/Navbar'
 import AlbumCard from './components/AlbumCard'
 import PerformanceCard from './components/PerformanceCard'
+import { seasons } from './data/yso'
 import { FaInstagram, FaYoutube, FaSpotify, FaApple, FaLinkedin, FaAmazon } from 'react-icons/fa'
 
 // Utility: Responsive iframe wrapper
@@ -69,6 +70,54 @@ function FillerBlock({ className = '' }) {
   return <div className={`bg-neutral-100 text-neutral-300 text-xs p-4 leading-4 ${className}`}>{'filler '.repeat(80)}</div>
 }
 
+const concertDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' })
+
+function WorkList({ works }) {
+  return (
+    <ul className="list-disc pl-5 text-sm text-neutral-700 mt-2 space-y-1">
+      {works.map(([composer, title, part]) => (
+        <li key={title}>
+          <span className="font-medium">{composer}:</span> {title}
+          {part && <span className="text-neutral-600"> — <span className="whitespace-nowrap">{part}</span></span>}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function YaleRepertoire() {
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/New_York' }).format(new Date())
+
+  return (
+    <section id="orchestral-repertoire" className="scroll-mt-24 space-y-5">
+      <h4 className="font-semibold">Orchestral Repertoire</h4>
+      {seasons.map(({ label, concerts }) => (
+        <div key={label}>
+          <h5 className="font-medium">Yale Symphony Orchestra, {label}</h5>
+          <WorkList works={concerts.flatMap(concert => concert.works.filter(([, , part]) => part))} />
+          <details className="mt-3 text-sm text-neutral-700">
+            <summary className="cursor-pointer hover:text-black">
+              {label} Woolsey Hall programs{concerts.some(({ date }) => date > today) && ' and upcoming concerts'}
+            </summary>
+            <div className="mt-4 pl-4 space-y-5 border-l border-black/10">
+              <p>Eugene’s flute and piccolo parts appear beside the works he played.</p>
+              {concerts.map(({ date, title, url, works }) => (
+                <div key={date}>
+                  <a href={url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-black">
+                    <time dateTime={date}>{concertDate.format(new Date(date))}</time> — {title}
+                  </a>
+                  {date > today && <span className="text-neutral-600"> (Upcoming)</span>}
+                  <WorkList works={works} />
+                </div>
+              ))}
+            </div>
+          </details>
+        </div>
+      ))}
+    </section>
+  )
+}
+
 function Resume() {
   return (
     <div className="space-y-12">
@@ -77,7 +126,7 @@ function Resume() {
         <h3 className="text-lg sm:text-xl font-semibold border-b pb-2 mb-4">Albums</h3>
         <div className="mb-2">
           <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1">
-            <span className="font-medium">Going Solo: 20th Century Virtuosities for Solo Flute</span>
+            <span className="font-medium">Going Solo: 20th-Century Virtuosities for Solo Flute</span>
             <span className="text-neutral-500">October 14, 2024</span>
           </div>
           <div className="text-sm text-neutral-600 mt-1">Available on All Platforms</div>
@@ -158,14 +207,18 @@ function Resume() {
 
       {/* Performing Experiences Section */}
       <section>
-        <h3 className="text-lg sm:text-xl font-semibold border-b pb-2 mb-4">Performing Experiences</h3>
+        <h3 className="text-lg sm:text-xl font-semibold border-b pb-2 mb-4">Performance Experience</h3>
         <div className="space-y-4">
           {[
+            { t: 'Yale Symphony Orchestra', d: 'August 2025 – Present', sub: 'Flute (rotating principal) and piccolo' },
+            { t: 'Yale Symphony Orchestra Halloween Show', d: 'October 2025 and 2026', sub: 'Flute' },
+            { t: 'Yale Symphony Orchestra at the Center for Engineering Innovation and Design', d: 'January 30, 2026', sub: 'Flute in chamber selections from Appalachian Spring and Interstellar' },
+            { t: 'Yale Family Weekend Concert', d: 'October 4, 2025', sub: 'First flute in Adrian Pop’s Triptic with the Yale Symphony Orchestra' },
             { t: 'Boston Ballet Next Generation Orchestra', d: 'February - May 2025', sub: 'Flute/Piccolo' },
-            { t: 'Boston City Showcase Sponsored Solo Recital', d: 'September 25, 2024' },
-            { t: 'Continuo Music Goddard House Recital for Senior Citizens', d: 'November 10, 2024' },
-            { t: '2024 Greece Tour: Youth Symphony Orchestra New England Conservatory Preparatory School', d: 'June 2024', sub: 'Principal Flute/Piccolo' },
             { t: 'Youth Philharmonic Orchestra - New England Conservatory Preparatory School', d: 'September 2024 - May 2025', sub: 'Principal Flute/Piccolo' },
+            { t: 'Continuo Music Goddard House Recital for Senior Citizens', d: 'November 10, 2024' },
+            { t: 'Boston City Showcase Sponsored Solo Recital', d: 'September 25, 2024' },
+            { t: '2024 Greece Tour: Youth Symphony Orchestra New England Conservatory Preparatory School', d: 'June 2024', sub: 'Principal Flute/Piccolo' },
             { t: 'Youth Symphony - New England Conservatory Preparatory School', d: 'September 2023 - June 2024', sub: 'Principal Flute/Piccolo' },
             { t: 'Honors Woodwind Quintet - New England Conservatory Preparatory School', d: 'September 2023 - May 2024', sub: 'Flute' },
             { t: 'Junior Repertory Orchestra - New England Conservatory Preparatory School', d: 'September 2022 - April 2023', sub: 'Principal Flute' },
@@ -184,11 +237,17 @@ function Resume() {
 
       {/* Musical Education Section */}
       <section>
-        <h3 className="text-lg sm:text-xl font-semibold border-b pb-2 mb-4">Musical Education</h3>
+        <h3 className="text-lg sm:text-xl font-semibold border-b pb-2 mb-4">Education</h3>
         <div className="space-y-2">
+          <div>
+            <span className="font-medium">Yale University, New Haven, CT</span>
+            <span className="text-neutral-500 block">Expected May 2029</span>
+            <div className="text-sm text-neutral-600">B.A. in Architecture</div>
+          </div>
           <div>
             <span className="font-medium">New England Conservatory of Music, Preparatory School, Boston, MA</span>
             <span className="text-neutral-500 block">April 2022 - May 2025</span>
+            <div className="text-sm text-neutral-600">Flute studies with Nina Barwell</div>
           </div>
           <div>
             <span className="font-medium">Yewon School (예원학교), Seoul, South Korea</span>
@@ -255,52 +314,49 @@ function Resume() {
               h: 'Chamber Ensembles',
               items: [
                 ['Jenni Brandon', 'Five Frogs for Woodwind Quintet'],
+                ['Aaron Copland', 'Appalachian Spring (excerpts for 13 instruments)'],
+                ['François-René Gebauer', 'Quatuor concertant, Op. 27, No. 2'],
                 ['Modest Mussorgsky', 'Pictures at an Exhibition (Arr. Joachim Linckelmann for Woodwind Quintet)'],
                 ['Anton Reicha', 'Quintette for Flute, Oboe, Clarinet, Horn, and Bassoon in E minor'],
+                ['Hans Zimmer', 'Interstellar (arr. Tommaso Bailo)'],
               ],
             },
-            {
-              h: 'Flute Parts of Orchestral Pieces',
-              items: [
-                ['Adolphe Adam', 'Excerpts from Giselle'],
-                ['Ludwig van Beethoven', 'The Creatures of Prometheus Overture'],
-                ['Luigi Cherubini', 'Overture to Eliza'],
-                ['Aaron Copland', 'John Henry'],
-                ['Claude Debussy', 'La Mer'],
-                ['Antonín Dvořák', 'Symphony No. 8'],
-                ['George Gershwin', 'An American in Paris'],
-                ['Mikhail Glinka', 'Ruslan and Ludmila – Overture'],
-                ['Camargo Guarnieri', 'Abertura Concertante'],
-                ['James P. Johnson', 'Victory Stride'],
-                ['Aleksandr Krein', 'Laurencia'],
-                ['Steven Karidoyanes', 'Yerakina'],
-                ['Quinn Mason', 'Toast of the Town Overture'],
-                ['Wolfgang Amadeus Mozart', 'Symphony No. 31 in D major, “Paris”'],
-                ['Sergei Prokofiev', 'Piano Concerto No. 3'],
-                ['Giacomo Puccini', 'Nessun Dorma (from Turandot)'],
-                ['Sergei Rachmaninoff', 'Piano Concerto No. 2'],
-                ['Nikolai Rimsky-Korsakov', 'The Snow Maiden: Dance of the Tumblers'],
-                ['Gioachino Rossini', 'La Cenerentola Overture'],
-                ['Camille Saint-Saëns', 'Rigaudon'],
-                ['Robert Schumann', 'Symphony No. 1'],
-                ['Jean Sibelius', 'Violin Concerto in D minor, Op. 47'],
-                ['Bedřich Smetana', 'Ma Vlast No. 2: The Moldau'],
-                ['William Grant Still', 'Threnody in Memory of Jan Sibelius'],
-                ['Johan Svendsen', 'Andante Funèbre'],
-              ],
-            },
-          ].map((group, gi) => (
-            <div key={gi}>
+          ].map(group => (
+            <div key={group.h}>
               <h4 className="font-semibold">{group.h}</h4>
-              <ul className="list-disc list-inside text-sm text-neutral-700 mt-2 space-y-1">
-                {group.items.map(([c, w], i) => (
-                  <li key={i}>
-                    <span className="font-medium">{c}:</span> {w}
-                  </li>
-                ))}
-              </ul>
+              <WorkList works={group.items} />
             </div>
           ))}
+          <YaleRepertoire />
+          <div>
+            <h4 className="font-semibold">Additional Orchestral Repertoire</h4>
+            <WorkList works={[
+              ['Adolphe Adam', 'Excerpts from Giselle'],
+              ['Ludwig van Beethoven', 'The Creatures of Prometheus Overture'],
+              ['Luigi Cherubini', 'Overture to Eliza'],
+              ['Aaron Copland', 'John Henry'],
+              ['Antonín Dvořák', 'Symphony No. 8'],
+              ['George Gershwin', 'An American in Paris'],
+              ['Mikhail Glinka', 'Ruslan and Ludmila – Overture'],
+              ['Camargo Guarnieri', 'Abertura Concertante'],
+              ['James P. Johnson', 'Victory Stride'],
+              ['Aleksandr Krein', 'Laurencia'],
+              ['Steven Karidoyanes', 'Yerakina'],
+              ['Quinn Mason', 'Toast of the Town Overture'],
+              ['Wolfgang Amadeus Mozart', 'Symphony No. 31 in D major, “Paris”'],
+              ['Sergei Prokofiev', 'Piano Concerto No. 3'],
+              ['Giacomo Puccini', 'Nessun Dorma (from Turandot)'],
+              ['Sergei Rachmaninoff', 'Piano Concerto No. 2'],
+              ['Nikolai Rimsky-Korsakov', 'The Snow Maiden: Dance of the Tumblers'],
+              ['Gioachino Rossini', 'La Cenerentola Overture'],
+              ['Camille Saint-Saëns', 'Rigaudon'],
+              ['Robert Schumann', 'Symphony No. 1'],
+              ['Jean Sibelius', 'Violin Concerto in D minor, Op. 47'],
+              ['Bedřich Smetana', 'Ma Vlast No. 2: The Moldau'],
+              ['William Grant Still', 'Threnody in Memory of Jan Sibelius'],
+              ['Johan Svendsen', 'Andante Funèbre'],
+            ]} />
+          </div>
         </div>
       </section>
     </div>
@@ -327,6 +383,12 @@ function VideoGallery() {
 export default function App() {
   const [albums, setAlbums] = useState([])
   const [performances, setPerformances] = useState([])
+
+  // The target of an incoming section link only exists after React mounts.
+  useEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
+  }, [])
 
   useEffect(() => {
     fetch('/api/discography')
@@ -396,7 +458,7 @@ export default function App() {
                 <FaSpotify className="w-7 h-7 text-green-500" />
               </a>
               <a
-                href="https://www.linkedin.com/in/eugene-lee-0965952b5/"
+                href="https://www.linkedin.com/in/eugene-lee-yale/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
@@ -434,43 +496,48 @@ export default function App() {
         <div className="grid md:grid-cols-3 gap-6 md:gap-8">
           <div className="md:col-span-2 space-y-4">
             <p className="leading-7 text-neutral-800 text-justify text-sm sm:text-base">
-              Eugene Lee is a Boston-based flutist and freshman at Yale University who began his classical flute studies at Korea’s Yewon School (예원학교) before moving to Cambridge in 2022. A recent graduate of Cambridge Rindge and Latin School, Eugene served as principal flutist of the New England Conservatory Preparatory School’s Youth Philharmonic Orchestra under Juliano Aniceto and also played in the Honors Woodwind Quintet with coach Gregory Newton. During his time at NEC Prep, he studied privately with Nina Barwell and credits Steven Karidoyanes (YS), Adam Grossman (JRO), and Peter Jarvis (YSO) for his orchestral studies during his underclassmen years.
+              Eugene Lee is a Boston-born flutist and piccolo player who studies architecture at Yale College (Class of 2029). He serves as a rotating principal flutist in the Yale Symphony Orchestra. At the orchestra’s 60th anniversary concert in Woolsey Hall, he played second flute and piccolo in Mahler’s <em>Resurrection</em> Symphony under John Mauceri. He opened the following season on first flute in Ravel’s <em>Le Tombeau de Couperin</em>.
             </p>
             <p className="leading-7 text-neutral-800 text-justify text-sm sm:text-base">
-              Recent projects include his debut album Going Solo: 20th-Century Virtuosities for Solo Flute and appearances at the First Church of Cambridge as a soloist of the Boston City Showcase. His honors range from a Massachusetts Governor’s Citation in 2024 to being selected as a National YoungArts Winner in both 2024 and 2025, first prize in the 2023 UMass Amherst Young Artist Awards, and a finalist spot in NPR’s From the Top Learning & Media Lab Fellowship.
+              Eugene began studying classical flute at Yewon School (예원학교) in Seoul. After moving to Cambridge, Massachusetts, in 2022, he studied with Nina Barwell at the New England Conservatory Preparatory School. He served as principal flutist of the Youth Philharmonic Orchestra under Juliano Aniceto, toured Greece with the Youth Symphony and played in the Honors Woodwind Quintet coached by Gregory Newton.
             </p>
             <p className="leading-7 text-neutral-800 text-justify text-sm sm:text-base">
-              Professionally, Eugene has worked at the Center for Astrophysics | Harvard & Smithsonian, as part of its Minor Planet Center's “Planetary Defenders” team, where he spent two semesters and a summer helping refine a mathematical equation to predict asteroid locations and developing a Python program that verified the coordinates of more than 2,500 observatories around the world. Currently, he is independently contracted to Ringle, where he teaches English as a Second Language to students in various professional occupations. He is credited by his high school as the founder of the Rubik's Cube Club, where he led an initiative with his school's chapter of the National Honors Society to start Rubik’s Cube workshops for K–12 students at local youth centers. In the winter of 2025, the club successfully hosted a competition certified by the World Cube Association (WCA), in partnership with Cube New England, gathering over 150 cubers from New England.
+              In 2024, Eugene appeared as a guest soloist with the Boston City Showcase and released his debut album, <em>Going Solo: 20th-Century Virtuosities for Solo Flute</em>. A YoungArts award winner in classical flute in 2024 and 2025, he also received a Massachusetts Governor’s Citation and first prize in woodwinds and brass at the UMass Amherst Young Artist Awards.
             </p>
             <p className="leading-7 text-neutral-800 text-justify text-sm sm:text-base">
-              At Yale, Eugene plans to major in Architecture. He hopes to make a profound impact in whichever career path he decides to pursue.
+              Eugene’s interest in sound extends to the spaces where music is heard. At Yale, he has studied the acoustics of Hagia Sophia and St. Peter’s Basilica, documented the history of Sally’s Apizza for the New Haven Building Archive and photographed architecture for <em>The Yale Politic</em>. Behind the scenes, he works on the Yale Symphony Orchestra’s stage crew and designs apparel for the ensemble.
             </p>
           </div>
           <div className="space-y-3">
             <div className="rounded-xl bg-white shadow-soft border border-black/5 p-4">
               <h4 className="font-semibold">Highlights</h4>
               <ul className="text-sm mt-2 list-disc pl-5 text-neutral-700 space-y-1">
-                <li>Boston-based flutist, Yale '29</li>
-                <li>Former principal flutist, NEC Prep Youth Philharmonic Orchestra</li>
-                <li>Debut album: Going Solo: 20th-Century Virtuosities for Solo Flute</li>
-                <li>National YoungArts Winner (2024 & 2025), MA Governor’s Citation (2024)</li>
-                <li>Former Intern and Observatory Coordinate Manager at Center for Astrophysics | Harvard & Smithsonian</li>
-                <li>Founder of CRLS Rubik’s Cube Club & WCA-certified competition host</li>
-                <li>Exploring Computational Linguistics, Architecture, Economics & Math, and Patent Law at Yale</li>
+                <li>Based in Boston and New Haven</li>
+                <li>Yale College ’29, Architecture</li>
+                <li>Flute (rotating principal) and piccolo, Yale Symphony Orchestra</li>
+                <li>Former principal flute, NEC Prep Youth Philharmonic Orchestra</li>
+                <li>YoungArts award winner in classical flute, 2024 and 2025</li>
+                <li>Korean language tutor and undergraduate learning assistant at Yale</li>
+                <li>English tutor for Korean professionals at Ringle</li>
+                <li>Former intern, Minor Planet Center at the Center for Astrophysics | Harvard &amp; Smithsonian</li>
+                <li>Founder of the Cambridge Rindge and Latin School Rubik’s Cube Club</li>
               </ul>
+              <p className="mt-3 text-sm">
+                <a className="underline underline-offset-4" href="#orchestral-repertoire">View orchestral repertoire</a>
+              </p>
             </div>
             <div className="rounded-xl bg-white shadow-soft border border-black/5 p-4">
               <h4 className="font-semibold">Press</h4>
               <p className="text-sm text-neutral-700 mt-2">
-                Featured by the National Public Radio<br />"Wartime Flute"&nbsp;
                 <a
                   href="https://www.daily-joy.org/video/wartime-flute/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-neutral-700 underline"
                 >
-                  [Click to listen]
+                  “Wartime Flute” on Daily Joy
                 </a>
+                <br />Karg-Elert’s <em>Sonata Appassionata</em>
               </p>
             </div>
           </div>
@@ -485,11 +552,13 @@ export default function App() {
             <img
               src="/Going_Solo_Album_Cover.PNG"
               alt="Going Solo album cover"
+              width="2100"
+              height="2100"
               loading="lazy"
               decoding="async"
               className="rounded-2xl shadow-lg w-56 sm:w-64 md:w-72 h-auto"
             />
-            <h2 className="mt-4 text-lg sm:text-xl font-semibold">Going Solo: 20th Century Virtuosities for Solo Flute</h2>
+            <h2 className="mt-4 text-lg sm:text-xl font-semibold">Going Solo: 20th-Century Virtuosities for Solo Flute</h2>
             <div className="mt-2 text-sm text-neutral-500">October 14, 2024</div>
             <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
               <span className="text-sm font-medium">Available on</span>
@@ -599,6 +668,20 @@ export default function App() {
       {/* PROJECTS */}
       <Section id="projects" title="Projects">
         <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
+          <div className="p-4 rounded-xl bg-white border border-black/5 shadow-soft flex flex-col items-center text-center">
+            <h4 className="font-semibold mb-2">Reverence in Reverberance</h4>
+            <p className="text-sm text-neutral-500">Architectural acoustics, 2025</p>
+            <p className="my-auto py-4 text-sm leading-6 text-neutral-700">
+              How does a dome change what a listener hears? Eugene explored that question through plans and acoustic studies of Hagia Sophia and St. Peter’s Basilica, along with an interview with pianist HaeSun Paik.
+            </p>
+          </div>
+          <div className="p-4 rounded-xl bg-white border border-black/5 shadow-soft flex flex-col items-center text-center">
+            <h4 className="font-semibold mb-2">Yale Symphony Orchestra Apparel</h4>
+            <p className="text-sm text-neutral-500">Graphic design, 2026</p>
+            <p className="my-auto py-4 text-sm leading-6 text-neutral-700">
+              Eugene draws on the orchestra’s concert posters dating back to 1965 and its collaboration with the Yale School of Art to design apparel for the ensemble.
+            </p>
+          </div>
           <div className="p-4 rounded-xl bg-white border border-black/5 shadow-soft flex flex-col items-center text-center">
             <h4 className="font-semibold flex flex-wrap items-center justify-center gap-2 mb-2">
               The

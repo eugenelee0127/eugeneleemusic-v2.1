@@ -45,7 +45,7 @@ export default function Navbar() {
             <img
               src="/FluteClearImageArtistWebsite.PNG"
               alt="Logo"
-              className="h-8 w-auto shrink-0"
+              className="h-8 w-auto min-w-0 object-contain"
             />
           </a>
 
