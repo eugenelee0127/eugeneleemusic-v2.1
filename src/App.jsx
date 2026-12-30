@@ -3,6 +3,7 @@ import Navbar from './components/Navbar'
 import AlbumCard from './components/AlbumCard'
 import PerformanceCard from './components/PerformanceCard'
 import { seasons } from './data/yso'
+import { papers } from './data/pieces'
 import { FaInstagram, FaYoutube, FaSpotify, FaApple, FaLinkedin, FaAmazon } from 'react-icons/fa'
 
 // Utility: Responsive iframe wrapper
@@ -100,7 +101,7 @@ function YaleRepertoire() {
               {label} Woolsey Hall programs{concerts.some(({ date }) => date > today) && ' and upcoming concerts'}
             </summary>
             <div className="mt-4 pl-4 space-y-5 border-l border-black/10">
-              <p>Eugene’s flute and piccolo parts appear beside the works he played.</p>
+              <p>Flute and piccolo parts are noted beside the works performed.</p>
               {concerts.map(({ date, title, url, works }) => (
                 <div key={date}>
                   <a href={url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-black">
@@ -141,7 +142,7 @@ function Resume() {
             {
               title: "Massachusetts Governor’s Citation in Recognition",
               date: 'November 25, 2024',
-              sub: 'Awarded by Maura T. Healey, Governor of Massachusetts',
+              sub: 'Awarded for excellence in music by Maura T. Healey, Governor of Massachusetts',
             },
             {
               title: "Finalist for From the Top's Learning and Media Lab Fellowship",
@@ -359,6 +360,38 @@ function Resume() {
           </div>
         </div>
       </section>
+
+      {/* Selected Writing Section */}
+      <section id="writing" className="scroll-mt-24">
+        <h3 className="text-lg sm:text-xl font-semibold border-b pb-2 mb-4">Selected Writing</h3>
+        <div className="space-y-6">
+          {papers.map((paper) => (
+            <div key={paper.title} className="space-y-1">
+              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1">
+                <span className="font-medium">
+                  <em>{paper.title}:</em> {paper.subtitle}
+                </span>
+                <span className="text-neutral-500">{paper.date}</span>
+              </div>
+              <div className="text-xs text-neutral-500">{paper.context}</div>
+              <p className="text-sm text-neutral-700 leading-6">{paper.description}</p>
+              <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm pt-0.5">
+                {paper.links.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-neutral-700 underline underline-offset-4 hover:text-black"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   )
 }
@@ -496,16 +529,19 @@ export default function App() {
         <div className="grid md:grid-cols-3 gap-6 md:gap-8">
           <div className="md:col-span-2 space-y-4">
             <p className="leading-7 text-neutral-800 text-justify text-sm sm:text-base">
-              Eugene Lee is a Boston-born flutist and piccolo player who studies architecture at Yale College (Class of 2029). He serves as a rotating principal flutist in the Yale Symphony Orchestra. At the orchestra’s 60th anniversary concert in Woolsey Hall, he played second flute and piccolo in Mahler’s <em>Resurrection</em> Symphony under John Mauceri. He opened the following season on first flute in Ravel’s <em>Le Tombeau de Couperin</em>.
+              Eugene Lee is a Boston-based flutist and piccolo player at Yale University (Class of 2029), where he studies architecture and performs as a rotating principal flutist with the Yale Symphony Orchestra. Recent highlights in Woolsey Hall include playing second flute and piccolo in Mahler’s <em>Resurrection</em> Symphony under John Mauceri at the orchestra’s 60th anniversary concert, and opening the following season on first flute in Ravel’s <em>Le Tombeau de Couperin</em>.
             </p>
             <p className="leading-7 text-neutral-800 text-justify text-sm sm:text-base">
-              Eugene began studying classical flute at Yewon School (예원학교) in Seoul. After moving to Cambridge, Massachusetts, in 2022, he studied with Nina Barwell at the New England Conservatory Preparatory School. He served as principal flutist of the Youth Philharmonic Orchestra under Juliano Aniceto, toured Greece with the Youth Symphony and played in the Honors Woodwind Quintet coached by Gregory Newton.
+              Eugene began his classical flute studies at Korea’s Yewon School (예원학교) before moving to Cambridge, Massachusetts, in 2022. A graduate of Cambridge Rindge and Latin School, he trained at the New England Conservatory Preparatory School in the studio of Nina Barwell, serving as principal flutist of the Youth Philharmonic Orchestra under Juliano Aniceto, touring Greece with the Youth Symphony, and playing in the Honors Woodwind Quintet coached by Gregory Newton. He also credits Steven Karidoyanes (YS), Adam Grossman (JRO), and Peter Jarvis (YSO) for shaping his orchestral playing during his earlier years at NEC Prep.
             </p>
             <p className="leading-7 text-neutral-800 text-justify text-sm sm:text-base">
-              In 2024, Eugene appeared as a guest soloist with the Boston City Showcase and released his debut album, <em>Going Solo: 20th-Century Virtuosities for Solo Flute</em>. A YoungArts award winner in classical flute in 2024 and 2025, he also received a Massachusetts Governor’s Citation and first prize in woodwinds and brass at the UMass Amherst Young Artist Awards.
+              Recent musical projects include his debut solo album, <em>Going Solo: 20th-Century Virtuosities for Solo Flute</em> (2024), and an appearance as a guest soloist with the Boston City Showcase at First Church in Cambridge. His honors include being named a National YoungArts Award Winner in classical flute in both 2024 and 2025, receiving a 2024 Massachusetts Governor’s Citation for excellence in music, first prize in woodwinds and brass at the 2023 UMass Amherst Young Artist Awards, and a finalist spot in NPR’s <em>From the Top</em> Learning &amp; Media Lab Fellowship.
             </p>
             <p className="leading-7 text-neutral-800 text-justify text-sm sm:text-base">
-              Eugene’s interest in sound extends to the spaces where music is heard. At Yale, he has studied the acoustics of Hagia Sophia and St. Peter’s Basilica, documented the history of Sally’s Apizza for the New Haven Building Archive and photographed architecture for <em>The Yale Politic</em>. Behind the scenes, he works on the Yale Symphony Orchestra’s stage crew and designs apparel for the ensemble.
+              Beyond performance, Eugene’s curiosity about how buildings shape sound has guided his studies in architecture. In <em>Reverence in Reverberance</em> (2025), an illustrated paper bringing the architectural plans and acoustics of Hagia Sophia and St. Peter’s Basilica into dialogue with Johann Joseph Fux’s sixteenth-century counterpoint treatise <em>Gradus ad Parnassum</em>, he explored how Abrahamic sacred domes linger over vocal polyphony. Following that interest in Abrahamic sacred domes to Italy, he spent a summer in Rome with Pratt Institute and ended up studying Palazzo Madama—the Renaissance palace that currently houses the Italian Senate—in <em>The Contingent Center</em> (2026). Away from the flute and the library, he contributes photography to <em>The Yale Politic</em>, works on the Yale Symphony Orchestra’s stage crew, and teaches Korean at Yale as a tutor and undergraduate learning assistant.
+            </p>
+            <p className="leading-7 text-neutral-800 text-justify text-sm sm:text-base">
+              Prior to Yale, Eugene spent two semesters and a summer at the Center for Astrophysics | Harvard &amp; Smithsonian with the Minor Planet Center’s “Planetary Defenders” team, refining an equation for asteroid-orbit uncertainty and building a Python workflow to verify coordinates for more than 2,500 observatories worldwide. He also tutors English for Korean professionals through Ringle and founded the Rubik’s Cube Club at Cambridge Rindge and Latin School, launching youth workshops and hosting a World Cube Association–sanctioned competition for more than 150 competitors from across New England.
             </p>
           </div>
           <div className="space-y-3">
@@ -517,6 +553,7 @@ export default function App() {
                 <li>Flute (rotating principal) and piccolo, Yale Symphony Orchestra</li>
                 <li>Former principal flute, NEC Prep Youth Philharmonic Orchestra</li>
                 <li>YoungArts award winner in classical flute, 2024 and 2025</li>
+                <li>MA Governor’s Citation for excellence in music (2024)</li>
                 <li>Korean language tutor and undergraduate learning assistant at Yale</li>
                 <li>English tutor for Korean professionals at Ringle</li>
                 <li>Former intern, Minor Planet Center at the Center for Astrophysics | Harvard &amp; Smithsonian</li>
@@ -539,6 +576,45 @@ export default function App() {
                 </a>
                 <br />Karg-Elert’s <em>Sonata Appassionata</em>
               </p>
+            </div>
+            <div className="rounded-xl bg-white shadow-soft border border-black/5 p-4">
+              <h4 className="font-semibold">Writing</h4>
+              <ul className="text-sm text-neutral-700 mt-2 space-y-2">
+                <li>
+                  <a
+                    href="/papers/reverence-in-reverberance.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-4 hover:text-black"
+                  >
+                    <em>Reverence in Reverberance</em> (2025)
+                  </a>
+                  <span className="block text-xs text-neutral-600 mt-0.5">
+                    Sacred domes &amp; 16th-century counterpoint ·{' '}
+                    <a
+                      href="https://youtu.be/i6hLHBwCyHw"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline hover:text-black"
+                    >
+                      HaeSun Paik interview
+                    </a>
+                  </span>
+                </li>
+                <li>
+                  <a
+                    href="/papers/the-contingent-center.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-4 hover:text-black"
+                  >
+                    <em>The Contingent Center</em> (2026)
+                  </a>
+                  <span className="block text-xs text-neutral-600 mt-0.5">
+                    Palazzo Madama &amp; Medici power in Rome
+                  </span>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
@@ -649,7 +725,12 @@ export default function App() {
                     </p>
                     {v.meta && (
                       <p className="text-sm text-neutral-600">
-                        {v.meta.slice(1).join('\n')}
+                        {v.meta.slice(1).map((line, li) => (
+                          <span key={line}>
+                            {li > 0 && <br />}
+                            {line}
+                          </span>
+                        ))}
                       </p>
                     )}
                   </div>
