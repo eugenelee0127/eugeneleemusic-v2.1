@@ -6,7 +6,6 @@ const sections = [
   { id: 'discography', label: 'Discography' },
   { id: 'performances', label: 'Performances' },
   { id: 'resume', label: 'Resume' },
-  { id: 'projects', label: 'Projects' },
 ]
 
 export default function Navbar() {

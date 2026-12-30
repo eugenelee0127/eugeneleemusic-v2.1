@@ -665,50 +665,6 @@ export default function App() {
         <Resume />
       </Section>
 
-      {/* PROJECTS */}
-      <Section id="projects" title="Projects">
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
-          <div className="p-4 rounded-xl bg-white border border-black/5 shadow-soft flex flex-col items-center text-center">
-            <h4 className="font-semibold mb-2">Reverence in Reverberance</h4>
-            <p className="text-sm text-neutral-500">Architectural acoustics, 2025</p>
-            <p className="my-auto py-4 text-sm leading-6 text-neutral-700">
-              How does a dome change what a listener hears? Eugene explored that question through plans and acoustic studies of Hagia Sophia and St. Peter’s Basilica, along with an interview with pianist HaeSun Paik.
-            </p>
-          </div>
-          <div className="p-4 rounded-xl bg-white border border-black/5 shadow-soft flex flex-col items-center text-center">
-            <h4 className="font-semibold mb-2">Yale Symphony Orchestra Apparel</h4>
-            <p className="text-sm text-neutral-500">Graphic design, 2026</p>
-            <p className="my-auto py-4 text-sm leading-6 text-neutral-700">
-              Eugene draws on the orchestra’s concert posters dating back to 1965 and its collaboration with the Yale School of Art to design apparel for the ensemble.
-            </p>
-          </div>
-          <div className="p-4 rounded-xl bg-white border border-black/5 shadow-soft flex flex-col items-center text-center">
-            <h4 className="font-semibold flex flex-wrap items-center justify-center gap-2 mb-2">
-              The
-              <a
-                href="https://www.instagram.com/promptdiary/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-neutral-700 hover:text-neutral-900 flex items-center gap-2"
-                aria-label="Open @promptdiary on Instagram"
-              >
-                <span>@promptdiary</span>
-                <span>Project</span>
-                <FaInstagram className="w-5 h-5" />
-              </a>
-            </h4>
-            <img
-              src="/logo_prompt_diary.png"
-              alt="PromptDiary logo"
-              loading="lazy"
-              decoding="async"
-              className="h-28 sm:h-40 w-auto mx-auto my-4"
-            />
-            <p className="text-sm text-neutral-700">30 days of prompt engineering</p>
-          </div>
-        </div>
-      </Section>
-
       {/* Footer */}
       <footer className="py-4 text-center text-xs sm:text-sm text-neutral-500">
         © {new Date().getFullYear()} Eugene Lee
